@@ -1,0 +1,6 @@
+interface:
+  display_name: "Linear Writing"
+  short_description: "Meaning-preserving short-prose diagnosis and revision"
+  default_prompt: "Use $linear-writing to diagnose and revise this passage without inventing missing content."
+policy:
+  allow_implicit_invocation: true

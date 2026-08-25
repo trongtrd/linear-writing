@@ -1,0 +1,11 @@
+# Local source snapshot and dao-skill runtime state are not public payload.
+/.dao/
+/reference/
+
+# Python and editor artifacts.
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

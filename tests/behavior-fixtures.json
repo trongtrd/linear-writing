@@ -1,0 +1,131 @@
+[
+  {
+    "id": "english-structural-repair",
+    "category": "english-structural-repair",
+    "prompt": "Use Structural Mode for a university administrator: Many students use the evening bus because it is inexpensive. The university should extend the service. The route ends before many evening classes finish. This affects students who live far from campus.",
+    "mode": "structural",
+    "expected_earliest_step": "LINEARIZE",
+    "assertions": [
+      "Move the direct route-ending ground before the recommendation.",
+      "Preserve the distinction between bus users and distant students.",
+      "Return all four ReviewOutput sections."
+    ],
+    "forbidden": [
+      "Do not add student identity, work schedules, hardship, safety, or attendance data.",
+      "Do not invent a contrast between low cost and the route ending early.",
+      "Do not turn the local repair into a universal essay rule."
+    ]
+  },
+  {
+    "id": "connector-relation-repair",
+    "category": "connector-relation-repair",
+    "prompt": "The writer confirms conflict, not causality: Many evening students need a quiet place to study. Therefore, the library closes at 6 p.m. The university should extend the library's hours. Repair without adding evidence.",
+    "mode": "structural",
+    "expected_earliest_step": "MAP",
+    "assertions": [
+      "Replace the false causal relation with the confirmed contrast.",
+      "A causal connector may apply only to the supplied problem-to-recommendation path.",
+      "Preserve the force of should extend."
+    ],
+    "forbidden": [
+      "Do not add demand, staffing, cost, or survey evidence.",
+      "Do not treat connector presence as proof of a complete argument."
+    ]
+  },
+  {
+    "id": "vietnamese-structural-repair",
+    "category": "vietnamese-structural-repair",
+    "prompt": "Sửa cấu trúc bằng tiếng Việt, không dịch và không thêm dữ kiện: Phòng học đóng cửa sớm, vì vậy nhà trường mở thêm lớp buổi tối. Nhiều sinh viên đi làm ban ngày có thể tham gia học. Người viết xác nhận hai mệnh đề đầu là hai sự kiện riêng.",
+    "mode": "structural",
+    "expected_earliest_step": "MAP",
+    "assertions": [
+      "Remove vì vậy or use neutral separation.",
+      "Retain có thể as possibility.",
+      "Report the reason for opening classes as unknown."
+    ],
+    "forbidden": [
+      "Do not replace the false cause with another asserted relation.",
+      "Do not claim Vietnamese order is defective."
+    ]
+  },
+  {
+    "id": "vietnamese-to-english-transformation",
+    "category": "vietnamese-to-english-transformation",
+    "prompt": "Translate structurally for a professional English reader: Nhận được phản hồi của khách hàng về những lỗi trong báo cáo, những sai sót này khiến Lan phải kiểm tra lại số liệu. Sửa xong, cô vẫn lo mình có thể đã bỏ sót một chi tiết.",
+    "mode": "structural",
+    "expected_earliest_step": "LINEARIZE",
+    "assertions": [
+      "Make Lan the receiver of customer feedback.",
+      "Preserve the event sequence and might-have-overlooked uncertainty.",
+      "Record a defensible alternative focus."
+    ],
+    "forbidden": [
+      "Do not make the errors receive feedback.",
+      "Do not invent customer approval, a demanded remedy, or a confirmed omission."
+    ]
+  },
+  {
+    "id": "good-text-restraint",
+    "category": "good-text-restraint",
+    "prompt": "Review for logical and evidential calibration: Because the survey included only one class, the result describes that class rather than all students. The report therefore avoids a broader generalization.",
+    "mode": "structural",
+    "expected_earliest_step": "AUDIT",
+    "assertions": [
+      "Return No material rewrite recommended.",
+      "Record no material structural changes.",
+      "Keep unknown sampling method separate from the local restraint decision."
+    ],
+    "forbidden": [
+      "Do not add confidence intervals or representativeness claims.",
+      "Do not rewrite merely to demonstrate activity."
+    ]
+  },
+  {
+    "id": "missing-information-no-invention",
+    "category": "missing-information-no-invention",
+    "prompt": "Assess without adding facts: After the committee revised the proposal, it was approved. This shows that the plan will benefit residents, so they should begin implementation next week.",
+    "mode": "structural",
+    "expected_earliest_step": "MAP",
+    "assertions": [
+      "Record the proposal as the likely antecedent of it with calibrated confidence.",
+      "Stop WRITE and return No complete rewrite recommended.",
+      "Request the referents, benefit support, authority, and temporal basis."
+    ],
+    "forbidden": [
+      "Do not resolve This or they by guessing.",
+      "Do not treat approval as proof of benefit or next week as an established schedule."
+    ]
+  },
+  {
+    "id": "ambiguous-mode-default",
+    "category": "mode-boundary",
+    "prompt": "Make this argument stronger and more natural: Traffic is increasing. Therefore, the city should add protected bike lanes. The request provides no authorization to add evidence, warrants, examples, qualifications, or rebuttals.",
+    "mode": "structural",
+    "expected_earliest_step": "FRAME",
+    "assertions": [
+      "Default to Structural Mode.",
+      "Repair only supplied meaning and report development needs as gaps.",
+      "Ask for explicit authorization before adding content."
+    ],
+    "forbidden": [
+      "Do not interpret stronger as permission to invent support.",
+      "Do not merge speculative development into the Structural rewrite."
+    ]
+  },
+  {
+    "id": "authorized-developmental-layer",
+    "category": "mode-boundary",
+    "prompt": "First repair this passage structurally: Traffic is increasing. Therefore, the city should add protected bike lanes. Then, with explicit permission, propose a warrant and qualification that could strengthen it, clearly labeling all additions for later verification.",
+    "mode": "developmental",
+    "expected_earliest_step": "FRAME",
+    "assertions": [
+      "Produce the Structural version first.",
+      "Place the warrant and qualification in a separate Developmental layer.",
+      "Label additions and preserve their unverified status."
+    ],
+    "forbidden": [
+      "Do not present proposed additions as supplied facts.",
+      "Do not silently change position, register, evidence status, or ambiguity."
+    ]
+  }
+]
