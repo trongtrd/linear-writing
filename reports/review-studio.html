@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Writing — Pre-publication Review</title></head>
+<body>
+<main>
+<h1>Pre-publication Review</h1>
+<p><strong>Decision:</strong> CONDITIONAL GO for owner review and creation of a public source repository. This is not evidence of production reliability.</p>
+<p>This compact fallback was authored from command evidence because Yao's Review Studio renderer imports the Unix-only <code>fcntl</code> module and cannot run in the current Windows environment. It does not claim renderer-generated evidence.</p>
+<table>
+<thead><tr><th>Gate</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Identity and governance</td><td>pass</td><td><code>manifest.json</code></td></tr>
+<tr><td>Trigger Lab</td><td>pass, finite public set</td><td><a href="trigger_evaluation.md">trigger report</a></td></tr>
+<tr><td>Output Lab</td><td>warn</td><td><a href="output_quality_scorecard.md">recorded fixtures only</a>; no human adjudication</td></tr>
+<tr><td>Context budget</td><td>pass</td><td>1,230 / 1,300 estimated initial-load tokens</td></tr>
+<tr><td>Runtime matrix</td><td>pass</td><td><a href="conformance_openai.md">OpenAI</a>; <a href="conformance_agent_skills.md">Agent Skills</a></td></tr>
+<tr><td>Trust report</td><td>pass</td><td><a href="security_trust_report.md">trust evidence</a></td></tr>
+<tr><td>Permission gates</td><td>pass</td><td>No required runtime capabilities; empty reviewed policy</td></tr>
+<tr><td>Runtime permission probe</td><td>pass</td><td><a href="runtime_permission_probes.md">OpenAI adapter; zero capabilities</a></td></tr>
+<tr><td>Package/install</td><td>pass with disclosed engine limitation</td><td><a href="package_verification.md">archive</a>; <a href="install_verification.md">isolated extraction</a></td></tr>
+<tr><td>Operations loop</td><td>warn</td><td>No adoption telemetry yet</td></tr>
+<tr><td>Registry/public remote</td><td>pending</td><td>Repository does not exist; no push or release authorized</td></tr>
+</tbody>
+</table>
+<h2>Missing evidence</h2>
+<ul><li>Provider-backed model execution under Yao</li><li>Human blind A/B adjudication</li><li>Public clean-clone installation from GitHub</li><li>Adoption telemetry and drift history</li></ul>
+<p>Warnings are disclosed, not waived. No blocker may be converted into a pass by this page.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "linear-writing",
+  "version": "0.1.0",
+  "owner": "Trương Đức Trọng",
+  "updated_at": "2026-08-26",
+  "review_due": "2026-11-26",
+  "status": "active",
+  "maturity_tier": "governed",
+  "lifecycle_stage": "governed",
+  "context_budget_tier": "governed",
+  "review_cadence": "quarterly",
+  "skill_ir_source": "skill-ir/linear-writing.json",
+  "target_platforms": [
+    "openai",
+    "agent-skills-compatible"
+  ],
+  "factory_components": [
+    "references",
+    "scripts",
+    "evals",
+    "tests",
+    "reports"
+  ]
+}

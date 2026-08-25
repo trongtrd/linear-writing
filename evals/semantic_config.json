@@ -1,0 +1,67 @@
+{
+  "optimizer_hints": {
+    "capability": "Meaning-preserving structural review and transformation of short English and Vietnamese prose",
+    "inputs": ["short prose", "English", "Vietnamese", "connectors", "relations", "role attribution"],
+    "trigger_actions": ["diagnose structure", "repair idea order", "repair a relation", "transform Vietnamese to English"],
+    "exclusions": ["grammar-only proofreading", "fact-checking", "humanization", "general translation", "long-document architecture"]
+  },
+  "fallback_positive_concepts": ["linear_prose_work"],
+  "positive_concepts": {
+    "linear_prose_work": {
+      "weight": 1.0,
+      "phrases": [
+        "structural",
+        "structurally repair",
+        "idea order",
+        "connector",
+        "relation",
+        "preserve every claim",
+        "preserving participant roles",
+        "missing warrants",
+        "structural mode",
+        "linear prose",
+        "developmental mode",
+        "sửa cấu trúc",
+        "quan hệ logic",
+        "trật tự ý"
+      ]
+    }
+  },
+  "negative_concepts": {
+    "grammar_only": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["spelling", "punctuation only", "proofread", "grammar without changing sentence order"]
+    },
+    "fact_check": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["fact-check", "retrieve citations", "statistics and citations are accurate"]
+    },
+    "humanization": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["less ai-generated", "less robotic", "sound warmer"]
+    },
+    "translation_only": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["literally", "no structural analysis", "without providing a structural review"]
+    },
+    "document_architecture": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["chapter architecture", "80,000-word", "outline the sections", "long policy report"]
+    },
+    "scoring_or_imitation": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["score this essay", "1 to 10", "imitate the literary voice"]
+    },
+    "summary_only": {
+      "weight": 0.6,
+      "exclusive": true,
+      "phrases": ["summarize", "three bullets"]
+    }
+  }
+}

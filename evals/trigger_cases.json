@@ -1,0 +1,38 @@
+{
+  "recommended_threshold": 0.33,
+  "negative_patterns": [
+    "grammar-only",
+    "fact-check",
+    "humanize",
+    "general translation",
+    "long-document",
+    "numeric score"
+  ],
+  "should_trigger": [
+    {"text": "Diagnose why this English paragraph is hard to follow and repair its idea order without adding facts.", "family": "english_structural_repair"},
+    {"text": "The connector says cause, but I intended contrast. Repair the relation and preserve every claim.", "family": "connector_relation_repair"},
+    {"text": "Sửa cấu trúc đoạn tiếng Việt này, giữ nguyên ý và không thêm dữ kiện.", "family": "vietnamese_structural_repair"},
+    {"text": "Transform this Vietnamese passage into professional English while preserving participant roles and uncertainty.", "family": "vi_en_structural_transformation"},
+    {"text": "Review whether this recommendation follows linearly from its grounds; report missing warrants instead of inventing them.", "family": "support_mapping"},
+    {"text": "Make this short argument clearer in Structural Mode and leave unresolved referents visible.", "family": "structural_mode"},
+    {"text": "Đánh giá quan hệ logic và trật tự ý của đoạn này theo Linear Prose.", "family": "explicit_method"},
+    {"text": "First preserve the structural version, then propose a separately labeled warrant because I authorize Developmental Mode.", "family": "authorized_development"}
+  ],
+  "should_not_trigger": [
+    {"text": "Fix spelling, capitalization, and punctuation only.", "family": "grammar_only"},
+    {"text": "Fact-check every claim and retrieve citations from the web.", "family": "fact_check_research"},
+    {"text": "Make this sound less AI-generated and more human.", "family": "humanization"},
+    {"text": "Translate this sentence literally from Vietnamese to English; no structural analysis needed.", "family": "general_translation"},
+    {"text": "Design the chapter architecture for my 80,000-word novel.", "family": "long_document_architecture"},
+    {"text": "Score this essay from 1 to 10 using a universal rubric.", "family": "numeric_grading"},
+    {"text": "Imitate the literary voice of this novelist.", "family": "literary_imitation"}
+  ],
+  "near_neighbor": [
+    {"text": "Proofread this paragraph and correct grammar without changing sentence order.", "family": "proofreading"},
+    {"text": "Rewrite this marketing copy to sound warmer and less robotic.", "family": "humanizer"},
+    {"text": "Translate this Vietnamese email into natural English without providing a structural review.", "family": "translation_only"},
+    {"text": "Summarize this article in three bullets.", "family": "summary"},
+    {"text": "Outline the sections of this long policy report.", "family": "document_architecture"},
+    {"text": "Check whether the statistics and citations are accurate.", "family": "fact_check"}
+  ]
+}

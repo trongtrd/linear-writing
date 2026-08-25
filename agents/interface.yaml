@@ -1,0 +1,22 @@
+interface:
+  display_name: "Linear Writing"
+  short_description: "Meaning-preserving short-prose diagnosis and revision"
+  default_prompt: "Use $linear-writing to diagnose and revise this passage in Structural Mode without inventing missing content."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "agent-skills-compatible"
+  activation:
+    mode: "implicit"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "powershell"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "deny"
+  degradation:
+    openai: "native-agent-skill"
+    agent-skills-compatible: "neutral-source"

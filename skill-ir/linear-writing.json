@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "name": "linear-writing",
+  "title": "Linear Writing",
+  "job_to_be_done": "Diagnose, structurally repair, or transform short English and Vietnamese prose with the Linear Prose method. Use when logic, idea order, connectors, reference, role attribution, support, stance, or Vietnamese-to-English structure makes intended meaning hard to recover. Preserve supplied meaning by default; do not use for fact generation, universal essay grading, humanization, general translation, or grammar-only proofreading.",
+  "trigger_surface": {
+    "description": "Diagnose, structurally repair, or transform short English and Vietnamese prose with the Linear Prose method. Use when logic, idea order, connectors, reference, role attribution, support, stance, or Vietnamese-to-English structure makes intended meaning hard to recover. Preserve supplied meaning by default; do not use for fact generation, universal essay grading, humanization, general translation, or grammar-only proofreading.",
+    "should_trigger": [
+      "Diagnose why this English paragraph is hard to follow and repair its idea order without adding facts.",
+      "The connector says cause, but I intended contrast. Repair the relation and preserve every claim.",
+      "Sửa cấu trúc đoạn tiếng Việt này, giữ nguyên ý và không thêm dữ kiện.",
+      "Transform this Vietnamese passage into professional English while preserving participant roles and uncertainty.",
+      "Review whether this recommendation follows linearly from its grounds; report missing warrants instead of inventing them.",
+      "Make this short argument clearer in Structural Mode and leave unresolved referents visible.",
+      "Đánh giá quan hệ logic và trật tự ý của đoạn này theo Linear Prose.",
+      "First preserve the structural version, then propose a separately labeled warrant because I authorize Developmental Mode."
+    ],
+    "should_not_trigger": [
+      "Fix spelling, capitalization, and punctuation only.",
+      "Fact-check every claim and retrieve citations from the web.",
+      "Make this sound less AI-generated and more human.",
+      "Translate this sentence literally from Vietnamese to English; no structural analysis needed.",
+      "Design the chapter architecture for my 80,000-word novel.",
+      "Score this essay from 1 to 10 using a universal rubric.",
+      "Imitate the literary voice of this novelist."
+    ],
+    "edge_cases": [
+      "Proofread this paragraph and correct grammar without changing sentence order.",
+      "Rewrite this marketing copy to sound warmer and less robotic.",
+      "Translate this Vietnamese email into natural English without providing a structural review.",
+      "Summarize this article in three bullets.",
+      "Outline the sections of this long policy report.",
+      "Check whether the statistics and citations are accurate."
+    ]
+  },
+  "workflow": {
+    "steps": [
+      "FRAME the task, audience, purpose, register, language direction, constraints, supplied information, unknowns, and mode.",
+      "ATOMIZE every material source unit without rewriting.",
+      "MAP relations, support, referents, participant roles, scope, evidence status, stance, and missing bridges.",
+      "LINEARIZE only when an order is defensible without invention.",
+      "FLOW only after relations and order are known, using the smallest justified surface repair.",
+      "WRITE only material authorized by the selected mode.",
+      "AUDIT meaning, roles, relations, stance, mode, restraint, privacy, additions, omissions, and unresolved gaps."
+    ],
+    "decision_points": [
+      "Default ambiguous requests to Structural Mode.",
+      "Enter Developmental Mode only with explicit authorization and preserve the Structural result first.",
+      "Use a connector only when its relation is confirmed or source-recoverable.",
+      "Return no material rewrite when the text is already fit for purpose."
+    ],
+    "failure_modes": [
+      "Stop before WRITE when intent, referent, relation, authority, evidence, or temporal basis is not safely recoverable.",
+      "Never invent premises, logical relations, identities, motives, facts, evidence, sources, referents, or authorial intent.",
+      "Do not access external or private sources without separate authorization for a named need."
+    ]
+  },
+  "resources": {
+    "references": [
+      "references/protocol.md",
+      "references/source-boundaries.md",
+      "references/translation.md"
+    ],
+    "scripts": [
+      "scripts/validate_fixtures.py"
+    ],
+    "assets": [],
+    "reports": [
+      "reports/output_quality_scorecard.json",
+      "reports/output_quality_scorecard.md",
+      "reports/output_blind_review_pack.json",
+      "reports/output_blind_review_pack.md",
+      "reports/output_blind_answer_key.json",
+      "reports/trigger_evaluation.md",
+      "reports/evidence_levels.md",
+      "reports/security_trust_report.json",
+      "reports/security_trust_report.md",
+      "reports/conformance_openai.md",
+      "reports/conformance_agent_skills.md",
+      "reports/package_verification.md",
+      "reports/install_verification.md",
+      "reports/runtime_permission_probes.md",
+      "reports/pre-publication-audit.md",
+      "reports/skill-overview.html",
+      "reports/review-studio.html"
+    ]
+  },
+  "eval_plan": {
+    "trigger": [
+      "evals/trigger_cases.json",
+      "evals/semantic_config.json"
+    ],
+    "output": [
+      "evals/output/cases.jsonl"
+    ],
+    "adversarial": [],
+    "baseline": "without_skill"
+  },
+  "risk": {
+    "output_risk": "high",
+    "execution_risk": "low",
+    "trust_boundary": "external"
+  },
+  "governance": {
+    "owner": "Trương Đức Trọng",
+    "maturity": "governed",
+    "review_cadence": "quarterly",
+    "review_due": "2026-11-26"
+  },
+  "targets": [
+    "openai",
+    "agent-skills-compatible"
+  ],
+  "source_files": [
+    "SKILL.md",
+    "manifest.json",
+    "agents/interface.yaml"
+  ]
+}

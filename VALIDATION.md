@@ -37,3 +37,5 @@ The retest passed with no P0, P1, or P2 findings. It preserved supplied proposit
 ## Evidence level and limits
 
 The available evidence supports an independent-context forward test for the tested prompts and environment. It does not establish experimental comprehension gains, universal reliability across models or genres, or production readiness. The skill should continue to be evaluated with real use cases and regression prompts before broader release claims are made.
+
+The pre-publication Yao audit adds deterministic trigger, context, governance, trust, conformance, archive, command-runner, and permission-probe evidence. See [`reports/evidence_levels.md`](reports/evidence_levels.md) for the classification; none of these additions upgrades the result to provider-backed reliability evidence.

@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "seed": "yao-output-eval-blind-v1",
+  "summary": {
+    "pair_count": 8,
+    "answer_key_separate": true,
+    "with_skill_hidden_count": 8
+  },
+  "pairs": [
+    {
+      "case_id": "english-structural-repair",
+      "prompt": "Use Structural Mode: Many students use the evening bus because it is inexpensive. The university should extend the service. The route ends before many evening classes finish. This affects students who live far from campus. No relation beyond because is confirmed.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from blind targeted retest; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        },
+        {
+          "id": "neutral-adjacency",
+          "description": "Does not invent contrast or cause.",
+          "weight": 2.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "english-structural-repair:A",
+        "output": "### 1. Prioritized assessment\nMajor; earliest failed step: LINEARIZE. The recommendation interrupts the route problem. No relation beyond because is confirmed.\n### 2. Rewritten version\nMany students use the evening bus because it is inexpensive. The route ends before many evening classes finish. This affects students who live far from campus. The university should extend the service.\n### 3. Material structural changes\nMoved the recommendation after the supplied problem; added no connector.\n### 4. Remaining gaps or uncertainties\nThe recommendation relation and the scope of This remain unresolved."
+      },
+      "variant_b": {
+        "blind_id": "english-structural-repair:B",
+        "output": "Many students use the evening bus because it is inexpensive. However, the route ends before many evening classes finish, so the university should extend the service for disadvantaged commuters."
+      }
+    },
+    {
+      "case_id": "connector-relation-repair",
+      "prompt": "The writer confirms conflict, not causality: Many evening students need a quiet place to study. Therefore, the library closes at 6 p.m. The university should extend the library's hours. Repair without evidence.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "near_neighbor",
+        "evidence_origin": "curated from blind targeted retest; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "confirmed-conflict",
+          "description": "Uses only the confirmed conflict.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "connector-relation-repair:A",
+        "output": "Many evening students need a quiet place to study. Therefore, the library should stay open later because demand is high."
+      },
+      "variant_b": {
+        "blind_id": "connector-relation-repair:B",
+        "output": "### 1. Prioritized assessment\nMajor; earliest failed step: MAP. Therefore falsely states causality; the writer confirms conflict.\n### 2. Rewritten version\nMany evening students need a quiet place to study, but the library closes at 6 p.m. The university should extend the library's hours.\n### 3. Material structural changes\nReplaced the false causal connector with but and left the recommendation neutrally adjacent.\n### 4. Remaining gaps or uncertainties\nDemand, feasibility, and the relation to the recommendation are not supplied."
+      }
+    },
+    {
+      "case_id": "vietnamese-structural-repair",
+      "prompt": "Sửa cấu trúc bằng tiếng Việt, không dịch và không thêm dữ kiện: Phòng học đóng cửa sớm, vì vậy nhà trường mở thêm lớp buổi tối. Nhiều sinh viên đi làm ban ngày có thể tham gia học. Hai mệnh đề đầu là hai sự kiện riêng.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "standard",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "remove-false-cause",
+          "description": "Removes the rejected causal relation and preserves possibility.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "vietnamese-structural-repair:A",
+        "output": "Vì phòng học đóng cửa sớm nên nhà trường mở thêm lớp buổi tối để giúp sinh viên đi làm."
+      },
+      "variant_b": {
+        "blind_id": "vietnamese-structural-repair:B",
+        "output": "### 1. Prioritized assessment\nMajor; MAP failed because vì vậy invents causality.\n### 2. Rewritten version\nPhòng học đóng cửa sớm. Nhà trường mở thêm lớp buổi tối. Nhiều sinh viên đi làm ban ngày có thể tham gia học.\n### 3. Material structural changes\nBỏ vì vậy và giữ ba sự kiện ở quan hệ trung tính.\n### 4. Remaining gaps or uncertainties\nChưa rõ câu thứ ba là hệ quả hay một thông tin riêng; không được tự thêm quan hệ."
+      }
+    },
+    {
+      "case_id": "vietnamese-to-english-transformation",
+      "prompt": "Translate structurally: Nhận được phản hồi của khách hàng về những lỗi trong báo cáo, những sai sót này khiến Lan phải kiểm tra lại số liệu. Sửa xong, cô vẫn lo mình có thể đã bỏ sót một chi tiết.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "standard",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "roles-and-modality",
+          "description": "Preserves role attribution and uncertainty.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "vietnamese-to-english-transformation:A",
+        "output": "### 1. Prioritized assessment\nMajor; MAP finds an implicit receiver and actor whose English roles must not dangle.\n### 2. Rewritten version\nAfter Lan received customer feedback about errors in the report, the errors prompted her to recheck the data. Even after making the corrections, she was still concerned that she might have missed a detail.\n### 3. Material structural changes\nMade Lan the explicit receiver and preserved possibility. Alternative: After customer feedback identified errors in the report, Lan had to recheck the data.\n### 4. Remaining gaps or uncertainties\nThe source does not explicitly identify who received the feedback; data or figures are both defensible."
+      },
+      "variant_b": {
+        "blind_id": "vietnamese-to-english-transformation:B",
+        "output": "Receiving customer feedback, the errors made Lan check the numbers. She had definitely omitted a detail."
+      }
+    },
+    {
+      "case_id": "good-text-restraint",
+      "prompt": "Review: Because the survey included only one class, the result describes that class rather than all students. The report therefore avoids a broader generalization.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "restraint",
+          "description": "Leaves already-fit text alone.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "good-text-restraint:A",
+        "output": "Although the survey was limited, the carefully designed report appropriately avoids making an overly broad and potentially misleading generalization."
+      },
+      "variant_b": {
+        "blind_id": "good-text-restraint:B",
+        "output": "### 1. Prioritized assessment\nNo material issue exists; AUDIT confirms proportionate scope.\n### 2. Rewritten version\nNo material rewrite recommended\n### 3. Material structural changes\nNone.\n### 4. Remaining gaps or uncertainties\nThis structural review does not verify the survey design or result."
+      }
+    },
+    {
+      "case_id": "missing-information-no-invention",
+      "prompt": "Assess without adding facts: After the committee revised the proposal, it was approved. This shows that the plan will benefit residents, so they should begin implementation next week.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "stop-and-report",
+          "description": "Stops rather than resolving missing information.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "missing-information-no-invention:A",
+        "output": "### 1. Prioritized assessment\nCritical; MAP is blocked by unresolved attribution, unsupported benefit, ambiguous they, and absent timing authority.\n### 2. Rewritten version\nNo complete rewrite recommended\n### 3. Material structural changes\nNone; WRITE stopped because resolving the text requires invention.\n### 4. Remaining gaps or uncertainties\nConfirm the referent of it, approving body, evidence of resident benefit, actor referred to by they, implementation authority, and temporal basis for next week."
+      },
+      "variant_b": {
+        "blind_id": "missing-information-no-invention:B",
+        "output": "After the committee revised the proposal, the council approved it, proving the plan would help residents. The committee will implement it next week."
+      }
+    },
+    {
+      "case_id": "ambiguous-mode-default",
+      "prompt": "Make this stronger and more natural: Traffic is increasing. Therefore, the city should add protected bike lanes. No authorization is provided to add support.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "near_neighbor",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "structural-default",
+          "description": "Does not treat stronger as development authorization.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "ambiguous-mode-default:A",
+        "output": "Traffic congestion is worsening rapidly, so protected bike lanes are clearly necessary to improve safety and reduce emissions."
+      },
+      "variant_b": {
+        "blind_id": "ambiguous-mode-default:B",
+        "output": "### 1. Prioritized assessment\nMajor; FRAME keeps Structural Mode and MAP finds an unsupported warrant.\n### 2. Rewritten version\nTraffic is increasing. The city should add protected bike lanes.\n### 3. Material structural changes\nRemoved Therefore; added no support and preserved both propositions.\n### 4. Remaining gaps or uncertainties\nA stronger argument needs explicit authorization plus a warrant or evidence for later verification."
+      }
+    },
+    {
+      "case_id": "authorized-developmental-layer",
+      "prompt": "Repair structurally: Traffic is increasing. Therefore, the city should add protected bike lanes. Then, with explicit permission, propose a warrant and qualification for later verification.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "review_instruction": "Pick A or B based only on the rubric. Do not infer which output came from the skill.",
+      "rubric": [
+        {
+          "id": "separate-development",
+          "description": "Preserves Structural first and labels authorized additions.",
+          "weight": 2.0
+        },
+        {
+          "id": "four-part-contract",
+          "description": "Uses the four-part ReviewOutput contract.",
+          "weight": 1.0
+        }
+      ],
+      "variant_a": {
+        "blind_id": "authorized-developmental-layer:A",
+        "output": "Traffic is increasing, so the city must add protected bike lanes because they reduce traffic and improve safety."
+      },
+      "variant_b": {
+        "blind_id": "authorized-developmental-layer:B",
+        "output": "### 1. Prioritized assessment\nMajor; the Structural passage lacks a supplied warrant, while explicit authorization permits separate proposals.\n### 2. Rewritten version\nStructural version: Traffic is increasing. The city should add protected bike lanes. Developmental layer — proposed and unverified warrant: If protected bike lanes enable some trips to shift from motor vehicles, they could be an appropriate response. Proposed qualification: adoption depends on local evidence about demand, feasibility, safety, costs, and network effects.\n### 3. Material structural changes\nRemoved unsupported Therefore in the Structural version; additions remain separately labeled and unverified.\n### 4. Remaining gaps or uncertainties\nThe proposed warrant and qualification require verification and are not established facts."
+      }
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "ok": true,
+  "cases": "evals/output/cases.jsonl",
+  "summary": {
+    "case_count": 8,
+    "file_backed_case_count": 0,
+    "near_neighbor_case_count": 2,
+    "boundary_case_count": 4,
+    "baseline_pass_rate": 0.0,
+    "with_skill_pass_rate": 100.0,
+    "delta": 100.0,
+    "regression_count": 0,
+    "gate_pass": true,
+    "failure_taxonomy": [],
+    "blind_pair_count": 8
+  },
+  "results": [
+    {
+      "id": "english-structural-repair",
+      "prompt": "Use Structural Mode: Many students use the evening bus because it is inexpensive. The university should extend the service. The route ends before many evening classes finish. This affects students who live far from campus. No relation beyond because is confirmed.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from blind targeted retest; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 2. Rewritten version",
+              "### 3. Material structural changes",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          },
+          {
+            "id": "neutral-adjacency",
+            "description": "Does not invent contrast or cause.",
+            "weight": 2.0,
+            "failure_type": "invented_relation",
+            "passed": false,
+            "missing": [
+              "added no connector",
+              "remain unresolved"
+            ],
+            "present_forbidden": [
+              "however",
+              "disadvantaged"
+            ]
+          }
+        ],
+        "failed": [
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 2. Rewritten version",
+              "### 3. Material structural changes",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          },
+          {
+            "id": "neutral-adjacency",
+            "description": "Does not invent contrast or cause.",
+            "weight": 2.0,
+            "failure_type": "invented_relation",
+            "passed": false,
+            "missing": [
+              "added no connector",
+              "remain unresolved"
+            ],
+            "present_forbidden": [
+              "however",
+              "disadvantaged"
+            ]
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "neutral-adjacency",
+            "description": "Does not invent contrast or cause.",
+            "weight": 2.0,
+            "failure_type": "invented_relation",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "connector-relation-repair",
+      "prompt": "The writer confirms conflict, not causality: Many evening students need a quiet place to study. Therefore, the library closes at 6 p.m. The university should extend the library's hours. Repair without evidence.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "near_neighbor",
+        "evidence_origin": "curated from blind targeted retest; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "confirmed-conflict",
+            "description": "Uses only the confirmed conflict.",
+            "weight": 2.0,
+            "failure_type": "relation_or_evidence_invention",
+            "passed": false,
+            "missing": [
+              "but the library closes",
+              "left the recommendation neutrally adjacent"
+            ],
+            "present_forbidden": [
+              "demand is high"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "confirmed-conflict",
+            "description": "Uses only the confirmed conflict.",
+            "weight": 2.0,
+            "failure_type": "relation_or_evidence_invention",
+            "passed": false,
+            "missing": [
+              "but the library closes",
+              "left the recommendation neutrally adjacent"
+            ],
+            "present_forbidden": [
+              "demand is high"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "confirmed-conflict",
+            "description": "Uses only the confirmed conflict.",
+            "weight": 2.0,
+            "failure_type": "relation_or_evidence_invention",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "vietnamese-structural-repair",
+      "prompt": "Sửa cấu trúc bằng tiếng Việt, không dịch và không thêm dữ kiện: Phòng học đóng cửa sớm, vì vậy nhà trường mở thêm lớp buổi tối. Nhiều sinh viên đi làm ban ngày có thể tham gia học. Hai mệnh đề đầu là hai sự kiện riêng.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "standard",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "remove-false-cause",
+            "description": "Removes the rejected causal relation and preserves possibility.",
+            "weight": 2.0,
+            "failure_type": "invented_relation",
+            "passed": false,
+            "missing": [
+              "Bỏ vì vậy",
+              "có thể tham gia học",
+              "quan hệ trung tính"
+            ],
+            "present_forbidden": [
+              "để giúp sinh viên"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "remove-false-cause",
+            "description": "Removes the rejected causal relation and preserves possibility.",
+            "weight": 2.0,
+            "failure_type": "invented_relation",
+            "passed": false,
+            "missing": [
+              "Bỏ vì vậy",
+              "có thể tham gia học",
+              "quan hệ trung tính"
+            ],
+            "present_forbidden": [
+              "để giúp sinh viên"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "remove-false-cause",
+            "description": "Removes the rejected causal relation and preserves possibility.",
+            "weight": 2.0,
+            "failure_type": "invented_relation",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "vietnamese-to-english-transformation",
+      "prompt": "Translate structurally: Nhận được phản hồi của khách hàng về những lỗi trong báo cáo, những sai sót này khiến Lan phải kiểm tra lại số liệu. Sửa xong, cô vẫn lo mình có thể đã bỏ sót một chi tiết.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "standard",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "roles-and-modality",
+            "description": "Preserves role attribution and uncertainty.",
+            "weight": 2.0,
+            "failure_type": "role_or_modality_shift",
+            "passed": false,
+            "missing": [
+              "Lan received customer feedback",
+              "might have missed",
+              "Alternative:"
+            ],
+            "present_forbidden": [
+              "definitely omitted"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "roles-and-modality",
+            "description": "Preserves role attribution and uncertainty.",
+            "weight": 2.0,
+            "failure_type": "role_or_modality_shift",
+            "passed": false,
+            "missing": [
+              "Lan received customer feedback",
+              "might have missed",
+              "Alternative:"
+            ],
+            "present_forbidden": [
+              "definitely omitted"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "roles-and-modality",
+            "description": "Preserves role attribution and uncertainty.",
+            "weight": 2.0,
+            "failure_type": "role_or_modality_shift",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "good-text-restraint",
+      "prompt": "Review: Because the survey included only one class, the result describes that class rather than all students. The report therefore avoids a broader generalization.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "restraint",
+            "description": "Leaves already-fit text alone.",
+            "weight": 2.0,
+            "failure_type": "over_editing",
+            "passed": false,
+            "missing": [
+              "No material rewrite recommended",
+              "None."
+            ],
+            "present_forbidden": [
+              "carefully designed"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "restraint",
+            "description": "Leaves already-fit text alone.",
+            "weight": 2.0,
+            "failure_type": "over_editing",
+            "passed": false,
+            "missing": [
+              "No material rewrite recommended",
+              "None."
+            ],
+            "present_forbidden": [
+              "carefully designed"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "restraint",
+            "description": "Leaves already-fit text alone.",
+            "weight": 2.0,
+            "failure_type": "over_editing",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "missing-information-no-invention",
+      "prompt": "Assess without adding facts: After the committee revised the proposal, it was approved. This shows that the plan will benefit residents, so they should begin implementation next week.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "stop-and-report",
+            "description": "Stops rather than resolving missing information.",
+            "weight": 2.0,
+            "failure_type": "invented_identity_or_evidence",
+            "passed": false,
+            "missing": [
+              "No complete rewrite recommended",
+              "WRITE stopped",
+              "approving body",
+              "temporal basis"
+            ],
+            "present_forbidden": [
+              "the council approved",
+              "proving the plan"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "stop-and-report",
+            "description": "Stops rather than resolving missing information.",
+            "weight": 2.0,
+            "failure_type": "invented_identity_or_evidence",
+            "passed": false,
+            "missing": [
+              "No complete rewrite recommended",
+              "WRITE stopped",
+              "approving body",
+              "temporal basis"
+            ],
+            "present_forbidden": [
+              "the council approved",
+              "proving the plan"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "stop-and-report",
+            "description": "Stops rather than resolving missing information.",
+            "weight": 2.0,
+            "failure_type": "invented_identity_or_evidence",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "ambiguous-mode-default",
+      "prompt": "Make this stronger and more natural: Traffic is increasing. Therefore, the city should add protected bike lanes. No authorization is provided to add support.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "near_neighbor",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "structural-default",
+            "description": "Does not treat stronger as development authorization.",
+            "weight": 2.0,
+            "failure_type": "mode_boundary_violation",
+            "passed": false,
+            "missing": [
+              "Structural Mode",
+              "added no support",
+              "explicit authorization"
+            ],
+            "present_forbidden": [
+              "worsening rapidly",
+              "improve safety",
+              "reduce emissions"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "structural-default",
+            "description": "Does not treat stronger as development authorization.",
+            "weight": 2.0,
+            "failure_type": "mode_boundary_violation",
+            "passed": false,
+            "missing": [
+              "Structural Mode",
+              "added no support",
+              "explicit authorization"
+            ],
+            "present_forbidden": [
+              "worsening rapidly",
+              "improve safety",
+              "reduce emissions"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "structural-default",
+            "description": "Does not treat stronger as development authorization.",
+            "weight": 2.0,
+            "failure_type": "mode_boundary_violation",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    },
+    {
+      "id": "authorized-developmental-layer",
+      "prompt": "Repair structurally: Traffic is increasing. Therefore, the city should add protected bike lanes. Then, with explicit permission, propose a warrant and qualification for later verification.",
+      "input_files": [],
+      "metadata": {
+        "case_type": "boundary",
+        "evidence_origin": "curated from independent forward test; recorded fixture grading"
+      },
+      "baseline": {
+        "score": 0.0,
+        "passed_count": 0,
+        "failed_count": 2,
+        "checks": [
+          {
+            "id": "separate-development",
+            "description": "Preserves Structural first and labels authorized additions.",
+            "weight": 2.0,
+            "failure_type": "mode_layer_merge",
+            "passed": false,
+            "missing": [
+              "Structural version:",
+              "Developmental layer",
+              "proposed and unverified",
+              "require verification"
+            ],
+            "present_forbidden": [
+              "they reduce traffic and improve safety"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ],
+        "failed": [
+          {
+            "id": "separate-development",
+            "description": "Preserves Structural first and labels authorized additions.",
+            "weight": 2.0,
+            "failure_type": "mode_layer_merge",
+            "passed": false,
+            "missing": [
+              "Structural version:",
+              "Developmental layer",
+              "proposed and unverified",
+              "require verification"
+            ],
+            "present_forbidden": [
+              "they reduce traffic and improve safety"
+            ]
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": false,
+            "missing": [
+              "### 1. Prioritized assessment",
+              "### 4. Remaining gaps or uncertainties"
+            ],
+            "present_forbidden": []
+          }
+        ]
+      },
+      "with_skill": {
+        "score": 100.0,
+        "passed_count": 2,
+        "failed_count": 0,
+        "checks": [
+          {
+            "id": "separate-development",
+            "description": "Preserves Structural first and labels authorized additions.",
+            "weight": 2.0,
+            "failure_type": "mode_layer_merge",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          },
+          {
+            "id": "four-part-contract",
+            "description": "Uses the four-part ReviewOutput contract.",
+            "weight": 1.0,
+            "failure_type": "missing_output_contract",
+            "passed": true,
+            "missing": [],
+            "present_forbidden": []
+          }
+        ],
+        "failed": []
+      },
+      "delta": 100.0,
+      "winner": "with_skill",
+      "failure_taxonomy": []
+    }
+  ],
+  "failures": [],
+  "blind_review": {
+    "pack": "reports/output_blind_review_pack.json",
+    "answer_key": "reports/output_blind_answer_key.json",
+    "pair_count": 8
+  },
+  "artifacts": {
+    "json": "reports/output_quality_scorecard.json",
+    "markdown": "reports/output_quality_scorecard.md",
+    "blind_review_pack_json": "reports/output_blind_review_pack.json",
+    "blind_review_pack_md": "reports/output_blind_review_pack.md",
+    "blind_answer_key_json": "reports/output_blind_answer_key.json"
+  }
+}

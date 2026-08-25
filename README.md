@@ -4,6 +4,8 @@
 
 Linear Writing is a Codex Agent Skill for diagnosing, structurally repairing, and transforming short English and Vietnamese prose. It operationalizes **Linear Prose v1.0** as a repeatable workflow instead of merely summarizing a writing guide.
 
+Version: `0.1.0` · Status: active · Maturity: governed · Review: quarterly
+
 License: [MIT](LICENSE) · Owner: Trương Đức Trọng
 
 ## What it does
@@ -113,6 +115,8 @@ python scripts/validate_fixtures.py
 
 These checks are structural evidence. Behavioral confidence comes from separate prompt replay; see [Validation](VALIDATION.md) for the test record and [Provenance](PROVENANCE.md) for the evidence boundary.
 
+The audit suite also records trigger, output-fixture, trust, conformance, package, and install evidence under [`reports/`](reports/). See the [`pre-publication audit`](reports/pre-publication-audit.md) for the release decision and [`reports/evidence_levels.md`](reports/evidence_levels.md) before interpreting any score.
+
 ## Repository map
 
 ```text
@@ -124,6 +128,10 @@ references/source-boundaries.md Evidence, scope, privacy, and no-invention limit
 tests/behavior-fixtures.json     Regression prompt contracts
 scripts/validate_fixtures.py    Deterministic validation
 VALIDATION.md                    Curated validation evidence and limits
+manifest.json                    Version, owner, lifecycle, and review cadence
+agents/interface.yaml           Portable activation and trust metadata
+evals/                           Trigger and output-evaluation fixtures
+reports/                         Release evidence and reviewer surfaces
 ```
 
 ## Design boundaries
@@ -132,6 +140,7 @@ VALIDATION.md                    Curated validation evidence and limits
 - Connectors, thematic progression, Appraisal, modality, Toulmin components, repetition, and marked Theme are diagnostic tools—not numeric quality scores.
 - The skill does not claim experimental validation or guaranteed comprehension gains.
 - External research and private supporting sources require separate user authorization.
+- The package has no third-party Python dependency and its validation script performs no network, subprocess, interactive, or runtime file-write operation.
 
 ## License and provenance
 

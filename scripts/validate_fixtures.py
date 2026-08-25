@@ -7,9 +7,9 @@ agent or prove that a model will follow the skill at runtime.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 
 
@@ -29,10 +29,27 @@ REQUIRED_FILES = {
     "README.md",
     "SKILL.md",
     "VALIDATION.md",
+    "agents/interface.yaml",
     "agents/openai.yaml",
+    "evals/output/cases.jsonl",
+    "evals/semantic_config.json",
+    "evals/trigger_cases.json",
+    "manifest.json",
     "references/protocol.md",
     "references/translation.md",
     "references/source-boundaries.md",
+    "reports/evidence_levels.md",
+    "reports/install_verification.md",
+    "reports/output_quality_scorecard.md",
+    "reports/package_verification.md",
+    "reports/pre-publication-audit.md",
+    "reports/review-studio.html",
+    "reports/runtime_permission_probes.md",
+    "reports/security_trust_report.md",
+    "reports/trigger_evaluation.md",
+    "requirements.txt",
+    "security/permission_policy.json",
+    "skill-ir/linear-writing.json",
     "tests/behavior-fixtures.json",
 }
 REQUIRED_OUTPUT_SECTIONS = (
@@ -88,6 +105,11 @@ def validate(root: Path) -> list[str]:
             issues.append(f"Personal absolute path pattern found: {pattern}")
     if "Copyright (c) 2026 Trương Đức Trọng" not in load_text(root / "LICENSE"):
         issues.append("MIT LICENSE is missing the approved copyright holder")
+    manifest = json.loads(load_text(root / "manifest.json"))
+    if manifest.get("name") != "linear-writing" or manifest.get("version") != "0.1.0":
+        issues.append("Manifest identity or release version is incorrect")
+    if manifest.get("owner") != "Trương Đức Trọng":
+        issues.append("Manifest owner is incorrect")
     openai_yaml = load_text(root / "agents/openai.yaml")
     if "allow_implicit_invocation: true" not in openai_yaml:
         issues.append("Implicit invocation policy is not explicitly enabled")
@@ -148,8 +170,21 @@ def validate(root: Path) -> list[str]:
     return issues
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Validate the Linear Writing package and behavior-fixture contracts."
+    )
+    parser.add_argument(
+        "skill_dir",
+        nargs="?",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Skill root to validate (defaults to the parent of this script).",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]).resolve()
+    root = Path(parse_args().skill_dir).resolve()
     issues = validate(root)
     if issues:
         print("Linear-writing structural checks failed:")
