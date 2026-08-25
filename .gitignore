@@ -5,7 +5,19 @@
 # Python and editor artifacts.
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Local builds and packaged archives.
+/build/
+/dist/
+*.zip
+
+# Local environment files.
+.env
+.env.*
+!.env.example

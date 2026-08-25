@@ -23,12 +23,14 @@ REQUIRED_CATEGORIES = {
     "mode-boundary",
 }
 REQUIRED_FILES = {
+    "CHANGELOG.md",
     "LICENSE",
     "NOTICE.md",
     "PROVENANCE.md",
     "README.md",
     "SKILL.md",
     "VALIDATION.md",
+    "VERSION",
     "agents/interface.yaml",
     "agents/openai.yaml",
     "evals/output/cases.jsonl",
@@ -106,8 +108,10 @@ def validate(root: Path) -> list[str]:
     if "Copyright (c) 2026 Trương Đức Trọng" not in load_text(root / "LICENSE"):
         issues.append("MIT LICENSE is missing the approved copyright holder")
     manifest = json.loads(load_text(root / "manifest.json"))
-    if manifest.get("name") != "linear-writing" or manifest.get("version") != "0.1.0":
+    if manifest.get("name") != "linear-writing" or manifest.get("version") != "1.0.0":
         issues.append("Manifest identity or release version is incorrect")
+    if load_text(root / "VERSION").strip() != manifest.get("version"):
+        issues.append("VERSION does not match manifest.json")
     if manifest.get("owner") != "Trương Đức Trọng":
         issues.append("Manifest owner is incorrect")
     openai_yaml = load_text(root / "agents/openai.yaml")

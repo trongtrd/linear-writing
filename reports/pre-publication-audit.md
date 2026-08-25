@@ -2,7 +2,7 @@
 
 - Audit date: 2026-08-26
 - Operating mode: Governed
-- Candidate: Linear Writing 0.1.0
+- Candidate: Linear Writing 1.0.0
 - Owner: Trương Đức Trọng
 - Audited root: source repository only
 
@@ -40,11 +40,11 @@
 | Trust review | PASS | 0 secrets, network calls, file writes, subprocesses, interactive actions, or required permissions |
 | OpenAI conformance | PASS | static conformance |
 | Agent Skills conformance | PASS with warning | provider-native transform not implemented |
-| Package verification | PASS | 41 entries; safe paths; no nested skills |
+| Package verification | PASS | 43 entries; safe paths; no nested skills |
 | Runtime permission probe | PASS | zero declared capabilities; metadata-only residual |
 | Clean-clone validation | PASS | local clone of committed candidate |
 
-The canonical clean-checkout source-contract SHA-256 is `113b9455b69dcc74ce5c84998d7d98b8536dac66456cffb420c8dd1812707bc7`. A worktree scan can differ because Git normalizes line endings; the committed clean checkout is the release reference.
+The canonical clean-checkout source-contract SHA-256 is `be5a5c47b922321018337eca87f346f16aacea0c39b59083137d507c17a88a29`. A worktree scan can differ because Git normalizes line endings; the Git-indexed clean checkout is the release reference.
 
 ## Installed-copy comparison
 

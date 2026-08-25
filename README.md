@@ -2,9 +2,37 @@
 
 **Make prose easier to follow—without changing what the writer means.**
 
-Linear Writing is a Codex Agent Skill for diagnosing, structurally repairing, and transforming short English and Vietnamese prose. It operationalizes **Linear Prose v1.0** as a repeatable workflow instead of merely summarizing a writing guide.
+Linear Writing is a Codex Agent Skill that diagnoses and repairs the structure of short English and Vietnamese prose while preserving supplied meaning. It turns **Linear Prose v1.0** into an executable review workflow.
 
-Version: `0.1.0` · Status: active · Maturity: governed · Review: quarterly
+## Quick start
+
+Install with one command:
+
+```bash
+git clone https://github.com/trongtrd/linear-writing.git "$HOME/.agents/skills/linear-writing"
+```
+
+Then try:
+
+```text
+Use $linear-writing to revise this passage in Structural Mode. Preserve all supplied meaning and report missing information instead of inventing it: [paste passage]
+```
+
+## Before/After
+
+When the writer confirms that the intended relation is conflict rather than cause:
+
+**Before**
+
+> Many evening students need a quiet place to study. Therefore, the library closes at 6 p.m. The university should extend the library's hours.
+
+**After**
+
+> Many evening students need a quiet place to study, but the library closes at 6 p.m. The university should extend the library's hours.
+
+The skill replaces the false causal connector, preserves every supplied proposition, and does not invent demand, staffing, cost, or survey evidence.
+
+Version: `1.0.0` · Status: active · Maturity: governed · Review: quarterly
 
 License: [MIT](LICENSE) · Owner: Trương Đức Trọng
 
@@ -24,7 +52,7 @@ The skill:
 
 It is not a universal essay grader, fact generator, citation-retrieval tool, or grammar-only proofreader.
 
-## Install
+## Installation details
 
 Codex loads user skills from `$HOME/.agents/skills`. Clone the repository into that location:
 
@@ -41,15 +69,6 @@ git clone https://github.com/trongtrd/linear-writing.git "$HOME/.agents/skills/l
 ```
 
 Codex normally detects skill changes automatically. Restart Codex if the skill does not appear.
-
-## First prompt
-
-```text
-Use $linear-writing to diagnose and revise this passage in Structural Mode.
-Preserve all supplied meaning and report any missing information instead of inventing it:
-
-[paste passage]
-```
 
 Implicit invocation is enabled, so Codex may also select the skill when a request matches its description.
 
@@ -74,18 +93,6 @@ Every full review returns:
 See [`SKILL.md`](SKILL.md) for routing and [`references/protocol.md`](references/protocol.md) for LP-01 through LP-12.
 
 ## Examples
-
-### Relation repair
-
-Input:
-
-> Many evening students need a quiet place to study. Therefore, the library closes at 6 p.m. The university should extend the library's hours.
-
-With confirmation that the intended relation is conflict rather than cause, the skill can produce:
-
-> Many evening students need a quiet place to study, but the library closes at 6 p.m. The university should extend the library's hours.
-
-It repairs the writer-confirmed conflict, leaves the unconfirmed relation to the recommendation neutral, and adds no demand, staffing, cost, or survey evidence.
 
 ### Good-text restraint
 
@@ -120,6 +127,9 @@ The audit suite also records trigger, output-fixture, trust, conformance, packag
 ## Repository map
 
 ```text
+README.md                       Public overview, installation, and quick start
+CHANGELOG.md                    Release history
+VERSION                         Machine-readable release version
 SKILL.md                         Skill entrypoint and routing
 agents/openai.yaml              UI metadata and invocation policy
 references/protocol.md          LP-01–LP-12 and seven-step protocol

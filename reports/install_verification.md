@@ -3,7 +3,7 @@
 Yao extracted the temporary OpenAI archive into an isolated temporary skill root and successfully loaded:
 
 - the single root `SKILL.md` and its frontmatter;
-- matching package and source manifests at version `0.1.0`;
+- matching package and source manifests at version `1.0.0`;
 - `agents/interface.yaml`;
 - the OpenAI adapter;
 - the overview and release-review surfaces.
