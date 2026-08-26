@@ -108,6 +108,9 @@ def validate(root: Path) -> list[str]:
     for marker in ("Structural Mode", "Developmental Mode", "No material rewrite recommended", "No complete rewrite recommended"):
         if marker not in skill:
             issues.append(f"Missing core behavior marker in SKILL.md: {marker}")
+    for marker in ("Never output bare LP identifiers", "Write for the reader before exposing the method trace"):
+        if marker not in skill:
+            issues.append(f"Missing reader-facing diagnostic marker in SKILL.md: {marker}")
     if "TODO" in all_public_text:
         issues.append("Unfinished TODO marker found")
     for pattern in (
@@ -123,7 +126,7 @@ def validate(root: Path) -> list[str]:
     if "Copyright (c) 2026 Trương Đức Trọng" not in load_text(root / "LICENSE"):
         issues.append("MIT LICENSE is missing the approved copyright holder")
     manifest = json.loads(load_text(root / "manifest.json"))
-    if manifest.get("name") != "linear-writing" or manifest.get("version") != "1.0.0":
+    if manifest.get("name") != "linear-writing" or manifest.get("version") != "1.0.1":
         issues.append("Manifest identity or release version is incorrect")
     if load_text(root / "VERSION").strip() != manifest.get("version"):
         issues.append("VERSION does not match manifest.json")
@@ -185,6 +188,8 @@ def validate(root: Path) -> list[str]:
         issues.append(f"Missing fixture categories: {sorted(missing_categories)}")
     if modes != {"structural", "developmental"}:
         issues.append("Fixtures must cover both Structural and Developmental modes")
+    if "plain-language-method-trace" not in seen_ids:
+        issues.append("Missing regression fixture: plain-language-method-trace")
 
     return issues
 
