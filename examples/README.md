@@ -2,6 +2,8 @@
 
 These examples are shortened from the repository's recorded evaluation fixtures. They show the intended contract; they are not claims that every model run will produce identical wording.
 
+For longer, real-world Before/After demonstrations in English and Vietnamese, see [Real-world Before/After examples](real-world-before-after.md).
+
 ## 1. English structural repair
 
 **Prompt**

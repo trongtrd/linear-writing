@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/linear-writing-hero.png" alt="Linear Writing turns tangled ideas into a recoverable sequence from premise to conclusion" width="100%">
+</p>
+
 # Linear Writing
 
 **Repair the reasoning path in prose—without changing what the writer means.**
@@ -14,15 +18,18 @@ Use $linear-writing to revise this passage in Structural Mode. Preserve all supp
 
 ## See the difference
 
-When the writer confirms **conflict**, not causality:
+These realistic cases show the method working beyond a one-sentence connector fix:
 
-| Before | After |
-| --- | --- |
-| Many evening students need a quiet place to study. **Therefore**, the library closes at 6 p.m. The university should extend the library's hours. | Many evening students need a quiet place to study, **but** the library closes at 6 p.m. The university should extend the library's hours. |
+| Case | Before | After |
+| --- | --- | --- |
+| **English incident narrative** | Opens with the wallet's return, then jumps backward across the train, café, distraction, and escalator. | Starts from the earliest anchored event, groups the distraction and discovery, and preserves the one timing relation the source actually establishes. |
+| **Vietnamese economic brief** | Mixes headline growth, trade imbalance, quarterly performance, sector drivers, risks, and attribution in one dense progression. | Establishes the headline first, isolates the trade qualification, then moves through timing, drivers, the annual target, and risks. |
 
-The skill replaces the false causal connector, preserves every supplied proposition, and does not invent demand, staffing, cost, or survey evidence.
+[Read the complete Before/After comparisons →](examples/real-world-before-after.md)
 
-[Explore six more behavior examples →](examples/README.md)
+The examples also retain unresolved information instead of inventing it: the English source does not fully locate the escalator event relative to the train doors, while the Vietnamese source does not give `chuyển biến này` a unique referent.
+
+[Explore the behavior-contract examples →](examples/README.md)
 
 Version: `1.0.0` · Status: active · Maturity: governed · Review: quarterly<br>
 License: [MIT](LICENSE) · Owner: Trương Đức Trọng
@@ -45,6 +52,10 @@ The method follows a fixed dependency sequence:
 ```text
 FRAME -> ATOMIZE -> MAP -> LINEARIZE -> FLOW -> WRITE -> AUDIT
 ```
+
+<p align="center">
+  <img src="assets/linear-prose-workflow.png" alt="Linear Writing seven-step workflow: Frame, Atomize, Map, Linearize, Flow, Write, and Audit" width="100%">
+</p>
 
 ## What you get
 
