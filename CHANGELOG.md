@@ -6,16 +6,7 @@ The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Added
-
-- A public-facing behavior example gallery with seven boundary-focused cases.
-- GitHub Actions validation for Python 3.11 and 3.13.
-- Structured issue forms, contribution guidance, and a private security-reporting path.
-
-### Changed
-
-- Reworked the README around the problem, one-line installation, output contract, tool boundary, trust model, and evidence limits.
-- Added a verified third-party Skills CLI discovery route while retaining direct Git installation.
+No unreleased changes.
 
 ## [1.0.0] - 2026-08-26
 
@@ -27,6 +18,14 @@ The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Four-part `ReviewOutput` contract, meaning-preservation boundaries, no-invention behavior, good-text restraint, and stop-and-report handling.
 - English, Vietnamese, and Vietnamese-to-English fixtures covering structural repair, relation repair, restraint, missing information, and mode boundaries.
 - Deterministic validation, trigger evaluation, trust metadata, package verification, and governed release evidence.
+- A public-facing behavior example gallery with seven boundary-focused cases.
+- GitHub Actions validation for Python 3.11 and 3.13.
+- Structured issue forms, contribution guidance, and a private security-reporting path.
+
+### Changed
+
+- Reworked the README around the problem, one-line installation, output contract, tool boundary, trust model, and evidence limits.
+- Added a verified third-party Skills CLI discovery route while retaining direct Git installation.
 
 ### Security
 
