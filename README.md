@@ -31,7 +31,7 @@ The examples also retain unresolved information instead of inventing it: the Eng
 
 [Explore the behavior-contract examples →](examples/README.md)
 
-Version: `1.0.0` · Status: active · Maturity: governed · Review: quarterly<br>
+Version: `1.0.1` · Status: active · Maturity: governed · Review: quarterly<br>
 License: [MIT](LICENSE) · Owner: Trương Đức Trọng
 
 ## Why use it?
@@ -67,6 +67,8 @@ Every full review has the same four-part contract:
 4. **Remaining gaps or uncertainties** — what cannot be safely resolved from the supplied text.
 
 If the passage is already structurally fit, the skill may return **“No material rewrite recommended.”** If a safe rewrite would require invented information, it returns **“No complete rewrite recommended.”**
+
+Assessments lead with a plain-language diagnosis. LP identifiers and workflow stages appear only when useful, and every technical label is paired with a short explanation of what it means for the supplied passage.
 
 ## Choose the right tool
 

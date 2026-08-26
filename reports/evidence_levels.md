@@ -2,8 +2,8 @@
 
 ## Recorded fixtures
 
-- `tests/behavior-fixtures.json` contains eight behavior contracts.
-- `evals/output/cases.jsonl` contains eight curated baseline/with-skill pairs used for assertion grading.
+- `tests/behavior-fixtures.json` contains nine behavior contracts, including a reader-facing method-trace regression.
+- `evals/output/cases.jsonl` contains eight curated baseline/with-skill pairs used for assertion grading; the new diagnostic regression has not yet been added to or graded by that historical scorecard.
 - These are reproducible fixtures, not fresh model executions.
 
 ## Deterministic or command-executed evidence

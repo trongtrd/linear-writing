@@ -6,7 +6,11 @@ The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-No unreleased changes.
+### Changed
+
+- Updated the review contract to lead with a plain-language diagnosis instead of bare LP identifiers or workflow-stage chains.
+- Required every optional method trace to name the reader-facing rule and explain its application to the supplied passage.
+- Added a regression fixture for realistic incident chronology while preserving the four-part `ReviewOutput`, meaning, role attribution, and unresolved timing.
 
 ## [1.0.0] - 2026-08-26
 

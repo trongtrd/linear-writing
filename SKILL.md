@@ -22,7 +22,7 @@ Default to **Structural Mode**. “Better,” “stronger,” “clearer,” or 
 
 Use **Developmental Mode** only after explicit authorization. Return the Structural result first; label additions separately and keep them unverified. If authorization is unclear, stay Structural and report the blocked choice.
 
-## Execute
+## Workflow
 
 Follow exactly:
 
@@ -40,9 +40,17 @@ Follow exactly:
 
 Unless the user requests a narrower deliverable, return exactly:
 
+Write for the reader before exposing the method trace. The diagnosis must remain understandable if every LP identifier and workflow-stage label is removed.
+
+- Start with the concrete problem, its effect on recoverability, and severity in plain language. Do not lead with codes or stage names.
+- Never output bare LP identifiers such as `(LP-03, LP-05, LP-07)` or an unexplained stage chain such as `ATOMIZE–LINEARIZE–FLOW`.
+- When method trace helps, cite at most three directly relevant rules and format each as `Plain-language rule name (LP-XX): application to this passage`. Explain the primary rule in one or two sentences; use up to three short sentences only when the application or uncertainty needs it. Keep secondary rules to one concise sentence each.
+- Treat workflow stages the same way: pair the label with its reader-facing action, such as `Separate the events first (ATOMIZE)`. Put detailed trace in section 3 by default; include it in section 1 only when it materially clarifies the diagnosis.
+- Omit technical trace when the user explicitly requests only a clean rewrite or another narrower deliverable.
+
 ### 1. Prioritized assessment
 
-Give the main issue, severity, units, LP basis, earliest failed step, and evidence limit.
+Give the main issue, severity, affected material, reader impact, and evidence limit in plain language. Name the earliest failed dependency by its practical action; add its stage label only as a secondary aid.
 
 ### 2. Rewritten version
 
@@ -50,13 +58,13 @@ Provide the bounded rewrite, `No material rewrite recommended`, or `No complete 
 
 ### 3. Material structural changes
 
-Name each material change, its reason, and what was preserved; write `None` when restraint is correct.
+Name each material change, its reason, and what was preserved; write `None` when restraint is correct. When an audit trace is useful, expand every cited rule or stage here rather than listing bare identifiers.
 
 ### 4. Remaining gaps or uncertainties
 
 Report missing inputs, unresolved relations/referents, alternatives, and evidence or authorization limits.
 
-## Non-negotiable audit
+## Boundaries
 
 - Preserve every material source unit unless omission is authorized; preserve position, role attribution, modality, evidence status, register, and relevant ambiguity.
 - Never invent a premise, relation, warrant, identity, motive, fact, evidence, source, referent, or intent.
@@ -65,3 +73,7 @@ Report missing inputs, unresolved relations/referents, alternatives, and evidenc
 - Stop before WRITE when intent, referent, relation, authority, evidence, or temporal basis is not safely recoverable.
 - Do not access external or private sources without separate authorization for a named need; minimize reproduction of personal text.
 - Do not claim comprehension gains, experimental effectiveness, or production reliability from fixture or prompt replay alone.
+
+## Quality Standard
+
+Before returning, verify meaning preservation, role attribution, relation support, mode compliance, restraint, privacy, and unresolved gaps. Expand or remove every LP identifier and workflow-stage label that an ordinary reader could not understand from the surrounding sentence.

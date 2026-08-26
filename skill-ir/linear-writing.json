@@ -47,7 +47,8 @@
       "Default ambiguous requests to Structural Mode.",
       "Enter Developmental Mode only with explicit authorization and preserve the Structural result first.",
       "Use a connector only when its relation is confirmed or source-recoverable.",
-      "Return no material rewrite when the text is already fit for purpose."
+      "Return no material rewrite when the text is already fit for purpose.",
+      "Lead with a plain-language diagnosis; never expose bare LP identifiers or unexplained workflow-stage labels, and expand any method trace with its application to the passage."
     ],
     "failure_modes": [
       "Stop before WRITE when intent, referent, relation, authority, evidence, or temporal basis is not safely recoverable.",

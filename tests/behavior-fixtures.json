@@ -127,5 +127,23 @@
       "Do not present proposed additions as supplied facts.",
       "Do not silently change position, register, evidence status, or ambiguity."
     ]
+  },
+  {
+    "id": "plain-language-method-trace",
+    "category": "english-structural-repair",
+    "prompt": "Review this incident narrative in Structural Mode for an ordinary reader. Explain any Linear Prose rules you cite instead of returning bare codes: The police officer in Barcelona handed back my leather wallet, although thirty minutes earlier, the crowded train doors had closed between me and the tall man in the striped jacket. In fact, my backpack felt lighter when I was buying an iced coffee outside the cathedral, which happened before entering the subway station. That lightness occurred because a stranger bumped into my right arm precisely when an elderly woman dropped her map, causing me to look down instead of securing my belongings. However, I only realized my pocket zipper was open when a loud shout echoed behind me on the station escalators. Fortunately, the undercover transit police had monitored that orchestrated distraction right before I even suspected that my personal documents were already gone.",
+    "mode": "structural",
+    "expected_earliest_step": "ATOMIZE",
+    "assertions": [
+      "Lead with a plain-language account of the scrambled chronology and its effect on the reader.",
+      "If LP-03 is cited, name its reader-facing action and explain how separating the café, distraction, escalator, train-door, and recovery events exposes the ordering problem.",
+      "Expand every additional LP identifier or workflow stage with its specific application to this passage.",
+      "Return all four ReviewOutput sections while keeping detailed method trace in Material structural changes by default."
+    ],
+    "forbidden": [
+      "Do not return a bare cluster such as LP-03, LP-05, LP-07 or an unexplained ATOMIZE–LINEARIZE–FLOW chain.",
+      "Do not identify the tall man as the thief or invent a motive.",
+      "Do not claim the source establishes whether the escalator event occurred before or after the train doors closed."
+    ]
   }
 ]
