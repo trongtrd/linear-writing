@@ -16,24 +16,6 @@ npx skills add trongtrd/linear-writing --skill linear-writing --global --yes
 Use $linear-writing to revise this passage in Structural Mode. Preserve all supplied meaning and report missing information instead of inventing it: [paste passage]
 ```
 
-## See the difference
-
-These realistic cases show the method working beyond a one-sentence connector fix:
-
-| Case | Before | After |
-| --- | --- | --- |
-| **English incident narrative** | Opens with the wallet's return, then jumps backward across the train, café, distraction, and escalator. | Starts from the earliest anchored event, groups the distraction and discovery, and preserves the one timing relation the source actually establishes. |
-| **Vietnamese economic brief** | Mixes headline growth, trade imbalance, quarterly performance, sector drivers, risks, and attribution in one dense progression. | Establishes the headline first, isolates the trade qualification, then moves through timing, drivers, the annual target, and risks. |
-
-[Read the complete Before/After comparisons →](examples/real-world-before-after.md)
-
-The examples also retain unresolved information instead of inventing it: the English source does not fully locate the escalator event relative to the train doors, while the Vietnamese source does not give `chuyển biến này` a unique referent.
-
-[Explore the behavior-contract examples →](examples/README.md)
-
-Version: `1.0.1` · Status: active · Maturity: governed · Review: quarterly<br>
-License: [MIT](LICENSE) · Owner: Trương Đức Trọng
-
 ## Why use it?
 
 Many writing tools polish sentences. Linear Writing works one level earlier: it checks whether a reader can recover the intended reasoning in the right order.
@@ -69,6 +51,14 @@ Every full review has the same four-part contract:
 If the passage is already structurally fit, the skill may return **“No material rewrite recommended.”** If a safe rewrite would require invented information, it returns **“No complete rewrite recommended.”**
 
 Assessments lead with a plain-language diagnosis. LP identifiers and workflow stages appear only when useful, and every technical label is paired with a short explanation of what it means for the supplied passage.
+
+## Real-world examples
+
+See complete English and Vietnamese Before/After transformations, including what Linear Writing changed, what it preserved, and what it refused to invent.
+
+[View the complete real-world examples →](examples/real-world-before-after.md)
+
+For shorter contract-focused cases, [explore the behavior examples →](examples/README.md).
 
 ## Choose the right tool
 
