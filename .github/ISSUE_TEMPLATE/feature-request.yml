@@ -1,0 +1,24 @@
+name: Focused improvement
+description: Suggest an improvement that remains within the Linear Prose capability boundary.
+title: "[Improvement]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the recurring writing or skill-maintenance problem, not only a preferred solution.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Why it belongs in Linear Writing
+      description: Explain how it relates to structure, relations, roles, support, stance, or supported transformation.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example
+      description: Use synthetic or redistributable text.

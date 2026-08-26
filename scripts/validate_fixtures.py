@@ -23,11 +23,18 @@ REQUIRED_CATEGORIES = {
     "mode-boundary",
 }
 REQUIRED_FILES = {
+    ".github/ISSUE_TEMPLATE/behavior-bug.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/ISSUE_TEMPLATE/feature-request.yml",
+    ".github/ISSUE_TEMPLATE/routing-misfire.yml",
+    ".github/workflows/validate.yml",
     "CHANGELOG.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "NOTICE.md",
     "PROVENANCE.md",
     "README.md",
+    "SECURITY.md",
     "SKILL.md",
     "VALIDATION.md",
     "VERSION",
@@ -36,6 +43,7 @@ REQUIRED_FILES = {
     "evals/output/cases.jsonl",
     "evals/semantic_config.json",
     "evals/trigger_cases.json",
+    "examples/README.md",
     "manifest.json",
     "references/protocol.md",
     "references/translation.md",
@@ -102,7 +110,14 @@ def validate(root: Path) -> list[str]:
             issues.append(f"Missing core behavior marker in SKILL.md: {marker}")
     if "TODO" in all_public_text:
         issues.append("Unfinished TODO marker found")
-    for pattern in (r"C:\\Users\\", r"C:\\GitHub Projects\\", r"/Users/[^/]+/", r"/home/[^/]+/"):
+    for pattern in (
+        r"C:\\Users\\",
+        r"C:\\GitHub Projects\\",
+        r"C:\\\\Users\\\\",
+        r"C:\\\\GitHub Projects\\\\",
+        r"/Users/[^/]+/",
+        r"/home/[^/]+/",
+    ):
         if re.search(pattern, all_public_text, flags=re.IGNORECASE):
             issues.append(f"Personal absolute path pattern found: {pattern}")
     if "Copyright (c) 2026 Trương Đức Trọng" not in load_text(root / "LICENSE"):

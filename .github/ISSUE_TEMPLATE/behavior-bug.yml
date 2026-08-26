@@ -1,0 +1,52 @@
+name: Behavior bug
+description: Report a result that violates the documented Linear Writing contract.
+title: "[Behavior]: "
+labels: [behavior]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve Linear Writing. Remove private or sensitive information before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 1.0.0 or a commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Structural Mode
+        - Developmental Mode (explicitly authorized)
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Minimal reproducible prompt
+      description: Use synthetic or redacted text. Do not include private source material.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Identify the relevant invariant or fixture when possible.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Submission check
+      options:
+        - label: I removed private data, secrets, and copyrighted source text that I cannot redistribute.
+          required: true

@@ -6,7 +6,16 @@ The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-No unreleased changes.
+### Added
+
+- A public-facing behavior example gallery with seven boundary-focused cases.
+- GitHub Actions validation for Python 3.11 and 3.13.
+- Structured issue forms, contribution guidance, and a private security-reporting path.
+
+### Changed
+
+- Reworked the README around the problem, one-line installation, output contract, tool boundary, trust model, and evidence limits.
+- Added a verified third-party Skills CLI discovery route while retaining direct Git installation.
 
 ## [1.0.0] - 2026-08-26
 

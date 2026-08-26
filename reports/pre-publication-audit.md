@@ -8,7 +8,7 @@
 
 ## Decision
 
-**CONDITIONAL GO** for owner review and creation of a public source repository. No P0 or P1 issue remains in the locally auditable scope. This decision does not claim production reliability and does not authorize repository creation, push, publication, release, or installation.
+**GO** for maintaining the public source repository and reviewing this public-readiness change set. No P0 or P1 issue remains in the locally auditable scope. This decision does not claim production reliability or authorize an unreviewed release.
 
 ## Target safety
 
@@ -26,6 +26,8 @@
 - Added traceable recorded output fixtures and explicit evidence-level labels.
 - Added trust, conformance, package, install, permission, and reviewer-facing reports.
 - Kept the Linear Prose behavioral contract unchanged.
+- Added a problem-first README, traceable behavior gallery, deterministic GitHub workflow, structured issue intake, contribution guidance, and a private security-reporting route.
+- Reproduced public discovery and project-scoped copy installation through the third-party `skills` CLI.
 
 ## Gate results
 
@@ -40,11 +42,11 @@
 | Trust review | PASS | 0 secrets, network calls, file writes, subprocesses, interactive actions, or required permissions |
 | OpenAI conformance | PASS | static conformance |
 | Agent Skills conformance | PASS with warning | provider-native transform not implemented |
-| Package verification | PASS | 43 entries; safe paths; no nested skills |
+| Package verification | PASS | 51 entries; safe paths; no nested skills |
 | Runtime permission probe | PASS | zero declared capabilities; metadata-only residual |
 | Clean-clone validation | PASS | local clone of committed candidate |
 
-The canonical clean-checkout source-contract SHA-256 is `be5a5c47b922321018337eca87f346f16aacea0c39b59083137d507c17a88a29`. A worktree scan can differ because Git normalizes line endings; the Git-indexed clean checkout is the release reference.
+The current source-contract SHA-256 is `d0325101dbf5b0cb24c25373591c510f49879de4e9d55a224f6393b1a0b4c9c0`. The final Git-indexed clean checkout remains the release reference.
 
 ## Installed-copy comparison
 
@@ -59,11 +61,10 @@ The installed copy was not modified. Core references, behavior fixtures, and `ag
 
 - Provider-backed model execution under Yao.
 - Human blind A/B adjudication.
-- Installation from a future public GitHub clean clone.
 - Adoption telemetry, drift history, and registry evidence.
 
 These gaps prevent a production-reliability claim but do not block owner-controlled publication of the source candidate.
 
 ## Rollback
 
-The pre-audit source baseline is commit `3d062a6`. The audit/remediation commit can be reverted locally before any external action.
+The public-readiness baseline is commit `73c3249`. This change set is isolated on branch `codex/public-readiness` and can be reverted or closed without changing `main`.

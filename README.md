@@ -1,159 +1,150 @@
 # Linear Writing
 
-**Make prose easier to follow—without changing what the writer means.**
+**Repair the reasoning path in prose—without changing what the writer means.**
 
-Linear Writing is a Codex Agent Skill that diagnoses and repairs the structure of short English and Vietnamese prose while preserving supplied meaning. It turns **Linear Prose v1.0** into an executable review workflow.
-
-## Quick start
-
-Install with one command:
+Linear Writing is a Codex Agent Skill for short English and Vietnamese prose whose grammar may be acceptable but whose ideas are hard to follow. It diagnoses order, logical relations, connectors, reference, participant roles, support, and stance, then returns a meaning-preserving structural repair.
 
 ```bash
-git clone https://github.com/trongtrd/linear-writing.git "$HOME/.agents/skills/linear-writing"
+npx skills add trongtrd/linear-writing --skill linear-writing --global --yes
 ```
-
-Then try:
 
 ```text
 Use $linear-writing to revise this passage in Structural Mode. Preserve all supplied meaning and report missing information instead of inventing it: [paste passage]
 ```
 
-## Before/After
+## See the difference
 
-When the writer confirms that the intended relation is conflict rather than cause:
+When the writer confirms **conflict**, not causality:
 
-**Before**
-
-> Many evening students need a quiet place to study. Therefore, the library closes at 6 p.m. The university should extend the library's hours.
-
-**After**
-
-> Many evening students need a quiet place to study, but the library closes at 6 p.m. The university should extend the library's hours.
+| Before | After |
+| --- | --- |
+| Many evening students need a quiet place to study. **Therefore**, the library closes at 6 p.m. The university should extend the library's hours. | Many evening students need a quiet place to study, **but** the library closes at 6 p.m. The university should extend the library's hours. |
 
 The skill replaces the false causal connector, preserves every supplied proposition, and does not invent demand, staffing, cost, or survey evidence.
 
-Version: `1.0.0` · Status: active · Maturity: governed · Review: quarterly
+[Explore six more behavior examples →](examples/README.md)
 
+Version: `1.0.0` · Status: active · Maturity: governed · Review: quarterly<br>
 License: [MIT](LICENSE) · Owner: Trương Đức Trọng
 
-## What it does
+## Why use it?
 
-Use Linear Writing when grammar is not the main problem and a passage is difficult to follow because of idea order, logical relations, connectors, reference, participant roles, support, stance, or Vietnamese-to-English structure.
+Many writing tools polish sentences. Linear Writing works one level earlier: it checks whether a reader can recover the intended reasoning in the right order.
 
-The skill:
+Use it when a passage has:
 
-- preserves supplied meaning by default;
-- maps relations before changing connectors;
-- separates structural repair from content development;
-- keeps participant roles, modality, evidence status, register, and ambiguity visible;
-- leaves good text alone;
-- stops rather than inventing missing premises, facts, identities, motives, or referents;
-- returns a consistent four-part review.
+- a recommendation before its grounds;
+- a connector that asserts the wrong relation;
+- an unclear pronoun, actor, or affected party;
+- a claim whose support or scope is difficult to recover;
+- Vietnamese structure that must be transformed—not translated mechanically—into English;
+- missing information that should be reported rather than guessed.
 
-It is not a universal essay grader, fact generator, citation-retrieval tool, or grammar-only proofreader.
-
-## Installation details
-
-Codex loads user skills from `$HOME/.agents/skills`. Clone the repository into that location:
-
-### PowerShell
-
-```powershell
-git clone https://github.com/trongtrd/linear-writing.git "$HOME\.agents\skills\linear-writing"
-```
-
-### macOS or Linux
-
-```bash
-git clone https://github.com/trongtrd/linear-writing.git "$HOME/.agents/skills/linear-writing"
-```
-
-Codex normally detects skill changes automatically. Restart Codex if the skill does not appear.
-
-Implicit invocation is enabled, so Codex may also select the skill when a request matches its description.
-
-## Operating method
-
-The dependency sequence is:
+The method follows a fixed dependency sequence:
 
 ```text
 FRAME -> ATOMIZE -> MAP -> LINEARIZE -> FLOW -> WRITE -> AUDIT
 ```
 
-- **Structural Mode** is the default. It may reorganize and clarify supplied meaning but may not invent content.
-- **Developmental Mode** requires explicit authorization. The skill preserves a Structural result first, then labels every proposed addition separately.
+## What you get
 
-Every full review returns:
+Every full review has the same four-part contract:
 
-1. Prioritized assessment
-2. Rewritten version
-3. Material structural changes
-4. Remaining gaps or uncertainties
+1. **Prioritized assessment** — the most important issue and earliest failed step.
+2. **Rewritten version** — a conservative structural repair, or a clear stop decision.
+3. **Material structural changes** — what moved, changed, or stayed untouched.
+4. **Remaining gaps or uncertainties** — what cannot be safely resolved from the supplied text.
 
-See [`SKILL.md`](SKILL.md) for routing and [`references/protocol.md`](references/protocol.md) for LP-01 through LP-12.
+If the passage is already structurally fit, the skill may return **“No material rewrite recommended.”** If a safe rewrite would require invented information, it returns **“No complete rewrite recommended.”**
 
-## Examples
+## Choose the right tool
 
-### Good-text restraint
+| Your request | Use Linear Writing? | Why |
+| --- | --- | --- |
+| Repair idea order, relations, reference, roles, support, or stance | Yes | This is the core capability. |
+| Transform Vietnamese prose into clear professional English while preserving roles and uncertainty | Yes | The skill supports structural transformation with an audit trail. |
+| Add new evidence, examples, warrants, or qualifications | Only with explicit permission | This activates a separately labeled Developmental layer. |
+| Fix spelling, punctuation, or grammar only | No | Use a proofreader or grammar checker. |
+| Make prose sound less AI-generated | No | Use a humanization or style-editing tool. |
+| Translate general content without structural diagnosis | No | Use a translation tool. |
+| Research facts or retrieve citations | No | Use a research or citation tool. |
 
-For a passage whose limitation, relation, and scope are already proportionate, the skill may return:
+## Structural and Developmental modes
 
-```text
-No material rewrite recommended.
+**Structural Mode is the default.** It may reorganize and clarify supplied meaning, but it may not invent premises, evidence, logical relations, identities, motives, or facts.
+
+**Developmental Mode requires explicit authorization.** The skill preserves a Structural result first, then puts every proposed addition in a separate, clearly labeled, unverified layer.
+
+## Installation
+
+### Skills CLI
+
+The one-line command above uses the third-party open-source [`skills`](https://github.com/vercel-labs/skills) CLI. The repository was successfully discovered as one installable skill, and a project-scoped copy installation was reproduced in a temporary directory with:
+
+```bash
+npx skills add trongtrd/linear-writing --list
+npx skills add trongtrd/linear-writing --skill linear-writing --agent codex --yes --copy
 ```
 
-### Missing information
+### Manual installation
 
-When referents, authority, evidence, or a temporal basis cannot be safely recovered, the skill stops WRITE and returns:
+Clone directly into the user skill directory:
 
-```text
-No complete rewrite recommended.
+```bash
+git clone https://github.com/trongtrd/linear-writing.git "$HOME/.agents/skills/linear-writing"
 ```
 
-It then names the information needed to continue.
+PowerShell:
+
+```powershell
+git clone https://github.com/trongtrd/linear-writing.git "$HOME\.agents\skills\linear-writing"
+```
+
+Codex normally detects skill changes automatically. Restart Codex if the skill does not appear.
+
+## Trust by design
+
+- **Meaning preservation:** supplied propositions, participant roles, modality, evidence status, register, and material ambiguity are protected by default.
+- **No silent invention:** missing referents, authority, support, or timing trigger a stop-and-report response.
+- **Privacy:** private context stays within the user-authorized task; external lookup is never implied by a writing request.
+- **Minimal permissions:** the skill declares no network, subprocess, interactive, or runtime file-write capability.
+- **Transparent evidence:** deterministic structure checks, recorded fixtures, model-executed evidence, and missing evidence are labeled separately.
 
 ## Validate
 
-The repository includes deterministic checks for packaging, protocol markers, mode coverage, fixtures, personal-path leakage, and the four-part output contract:
+Run the same deterministic check used by the repository workflow:
 
 ```bash
 python scripts/validate_fixtures.py
 ```
 
-These checks are structural evidence. Behavioral confidence comes from separate prompt replay; see [Validation](VALIDATION.md) for the test record and [Provenance](PROVENANCE.md) for the evidence boundary.
-
-The audit suite also records trigger, output-fixture, trust, conformance, package, and install evidence under [`reports/`](reports/). See the [`pre-publication audit`](reports/pre-publication-audit.md) for the release decision and [`reports/evidence_levels.md`](reports/evidence_levels.md) before interpreting any score.
+These checks prove package structure and fixture coverage, not universal model reliability. See [Validation](VALIDATION.md), [Evidence levels](reports/evidence_levels.md), and the [pre-publication audit](reports/pre-publication-audit.md) for the exact evidence boundary.
 
 ## Repository map
 
 ```text
-README.md                       Public overview, installation, and quick start
-CHANGELOG.md                    Release history
-VERSION                         Machine-readable release version
 SKILL.md                         Skill entrypoint and routing
-agents/openai.yaml              UI metadata and invocation policy
-references/protocol.md          LP-01–LP-12 and seven-step protocol
-references/translation.md       Vietnamese and Vietnamese-to-English operations
-references/source-boundaries.md Evidence, scope, privacy, and no-invention limits
-tests/behavior-fixtures.json     Regression prompt contracts
+references/                     Protocol, translation, and source boundaries
+examples/                       Curated behavior demonstrations
+tests/behavior-fixtures.json    Regression prompt contracts
+evals/                          Trigger and output-evaluation fixtures
 scripts/validate_fixtures.py    Deterministic validation
-VALIDATION.md                    Curated validation evidence and limits
-manifest.json                    Version, owner, lifecycle, and review cadence
-agents/interface.yaml           Portable activation and trust metadata
-evals/                           Trigger and output-evaluation fixtures
-reports/                         Release evidence and reviewer surfaces
+agents/                         Invocation and portable interface metadata
+security/                       Zero-capability permission policy
+reports/                        Release evidence and reviewer surfaces
+reference/linear-prose-v1.0/    Canonical, read-only source snapshot (not runtime state)
 ```
 
-## Design boundaries
+## Limitations
 
 - Linear means recoverable reasoning, not chronological or mechanically English-like writing.
-- Connectors, thematic progression, Appraisal, modality, Toulmin components, repetition, and marked Theme are diagnostic tools—not numeric quality scores.
-- The skill does not claim experimental validation or guaranteed comprehension gains.
-- External research and private supporting sources require separate user authorization.
-- The package has no third-party Python dependency and its validation script performs no network, subprocess, interactive, or runtime file-write operation.
+- The method is not a numeric quality score or universal essay rubric.
+- It does not claim experimental validation or guaranteed comprehension gains.
+- It does not independently verify facts, citations, survey quality, or policy feasibility.
+- Long documents may need to be reviewed section by section before a whole-document audit.
 
-## License and provenance
+## Contributing and security
 
-Copyright (c) 2026 Trương Đức Trọng. Released under the [MIT License](LICENSE).
+Behavior reports and focused improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. For sensitive security issues, follow [SECURITY.md](SECURITY.md) instead of posting details in a public issue.
 
-See [NOTICE.md](NOTICE.md) for attribution and [PROVENANCE.md](PROVENANCE.md) for source and evidence boundaries.
+Copyright (c) 2026 Trương Đức Trọng. Released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for attribution and [PROVENANCE.md](PROVENANCE.md) for source and evidence boundaries.
