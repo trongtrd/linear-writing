@@ -6,6 +6,10 @@ The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Added a Claude plugin marketplace manifest and installation steps, so the skill can be installed from this repository on claude.ai and in Claude Code.
+
 ### Changed
 
 - Updated the review contract to lead with a plain-language diagnosis instead of bare LP identifiers or workflow-stage chains.
