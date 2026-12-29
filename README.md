@@ -89,6 +89,18 @@ npx skills add trongtrd/linear-writing --list
 npx skills add trongtrd/linear-writing --skill linear-writing --agent codex --yes --copy
 ```
 
+### Claude
+
+This repository is also a plugin marketplace for Claude, defined in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+
+On claude.ai, open **Customize > Plugins > Add > Add marketplace**, enter `trongtrd/linear-writing`, select **Sync**, then add the `linear-writing` plugin.
+
+In Claude Code 2.1.275 or later:
+
+```text
+/plugin install linear-writing --marketplace trongtrd/linear-writing
+```
+
 ### Manual installation
 
 Clone directly into the user skill directory:
@@ -127,6 +139,7 @@ These checks prove package structure and fixture coverage, not universal model r
 
 ```text
 SKILL.md                         Skill entrypoint and routing
+.claude-plugin/marketplace.json  Claude plugin marketplace manifest
 references/                     Protocol, translation, and source boundaries
 examples/                       Curated behavior demonstrations
 tests/behavior-fixtures.json    Regression prompt contracts
